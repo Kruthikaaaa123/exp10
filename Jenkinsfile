@@ -1,11 +1,10 @@
-
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "anil-demo-app"
-        PYTHON = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+        PYTHON     = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
     }
 
     stages {
@@ -17,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"%PYTHON%" -m py_compile app.py'
+                bat 'python -m py_compile app.py'
             }
         }
 
@@ -41,4 +40,3 @@ pipeline {
         }
     }
 }
-
